@@ -28,6 +28,10 @@ body {
   z-index: 10;
   top: .75rem;
   left: .75rem;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
   transform: translateY(-200%);
   border-radius: .25rem;
   background: var(--sp-accent);
