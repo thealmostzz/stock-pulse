@@ -8,6 +8,22 @@ import { NewsQuery, PagedNewsResponse } from '../../core/models/news-query';
 import { DashboardComponent } from './dashboard.component';
 
 describe('DashboardComponent', () => {
+  it('opens the watchlist disclosure and focuses its ticker input', () => {
+    const component = new DashboardComponent();
+    const disclosure = document.createElement('details');
+    const focusTickerInput = jasmine.createSpy('focusTickerInput');
+
+    Object.assign(component, {
+      watchlistDisclosure: { nativeElement: disclosure },
+      watchlistPanel: { focusTickerInput },
+    });
+
+    component.openWatchlist();
+
+    expect(disclosure.open).toBeTrue();
+    expect(focusTickerInput).toHaveBeenCalled();
+  });
+
   it('loads the initial feed with the exact default paged query', async () => {
     const requests: NewsQuery[] = [];
     const component = createComponent((query) => {

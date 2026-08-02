@@ -98,6 +98,15 @@ describe('WatchlistPanelComponent', () => {
     expect(button.getAttribute('aria-label')).toContain('กำลังเพิ่มหุ้น');
   });
 
+  it('focuses the ticker input when requested by the dashboard', () => {
+    const fixture = TestBed.createComponent(WatchlistPanelComponent);
+    fixture.detectChanges();
+
+    fixture.componentInstance.focusTickerInput();
+
+    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#watchlist-ticker'));
+  });
+
   it('uses semantic mono typography for ticker values but not descriptions', () => {
     const fixture = TestBed.createComponent(WatchlistPanelComponent);
     fixture.detectChanges();

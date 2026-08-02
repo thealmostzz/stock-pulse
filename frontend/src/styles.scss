@@ -22,3 +22,22 @@ body {
   outline: 2px solid var(--sp-focus-ring);
   outline-offset: 2px;
 }
+
+.sp-skip-link {
+  position: fixed;
+  z-index: 10;
+  top: .75rem;
+  left: .75rem;
+  transform: translateY(-200%);
+  border-radius: .25rem;
+  background: var(--sp-accent);
+  color: var(--sp-bg);
+  padding: .65rem .8rem;
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sp-skip-link:focus {
+  transform: translateY(0);
+}

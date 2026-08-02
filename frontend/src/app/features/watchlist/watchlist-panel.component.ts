@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, output, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
@@ -18,7 +18,7 @@ const validTicker = /^[A-Z][A-Z0-9.-]{0,19}$/;
       <form class="watchlist__form" (ngSubmit)="addTicker()">
         <label for="watchlist-ticker">เพิ่มหุ้น</label>
         <div>
-          <input id="watchlist-ticker" name="ticker" [(ngModel)]="ticker" maxlength="20" autocomplete="off" placeholder="เช่น NVDA" />
+          <input #tickerInput id="watchlist-ticker" name="ticker" [(ngModel)]="ticker" maxlength="20" autocomplete="off" placeholder="เช่น NVDA" />
           <button
             type="submit"
             [disabled]="isSaving()"
@@ -78,6 +78,7 @@ export class WatchlistPanelComponent {
   readonly isSaving = signal(false);
   readonly errorMessage = signal('');
   readonly activeTickersChanged = output<readonly string[]>();
+  private readonly tickerInput = viewChild.required<ElementRef<HTMLInputElement>>('tickerInput');
   ticker = '';
 
   ngOnInit(): void {
@@ -122,6 +123,10 @@ export class WatchlistPanelComponent {
       },
       error: () => this.errorMessage.set('ไม่สามารถลบหุ้นจาก Watchlist ได้'),
     });
+  }
+
+  focusTickerInput(): void {
+    this.tickerInput().nativeElement.focus();
   }
 
   private publishActiveTickers(items: readonly WatchlistItem[]): void {
