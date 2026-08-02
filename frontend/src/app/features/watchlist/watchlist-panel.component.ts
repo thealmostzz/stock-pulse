@@ -14,12 +14,16 @@ const validTicker = /^[A-Z][A-Z0-9.-]{0,19}$/;
   imports: [FormsModule],
   template: `
     <section class="watchlist" aria-labelledby="watchlist-title">
-      <header><p>YOUR MARKET</p><h2 id="watchlist-title">Watchlist</h2></header>
+      <header class="watchlist__header">
+        <p class="watchlist__eyebrow">YOUR MARKET</p>
+        <h2 id="watchlist-title">Watchlist <span class="watchlist__count" [attr.aria-label]="'หุ้นที่กำลังติดตาม ' + items().length + ' รายการ'"><span class="sp-mono">{{ items().length }}</span> รายการ</span></h2>
+      </header>
       <form class="watchlist__form" (ngSubmit)="addTicker()">
         <label for="watchlist-ticker">เพิ่มหุ้น</label>
-        <div>
+        <div class="watchlist__input-group">
           <input #tickerInput id="watchlist-ticker" name="ticker" [(ngModel)]="ticker" maxlength="20" autocomplete="off" placeholder="เช่น NVDA" />
           <button
+            class="watchlist__add"
             type="submit"
             [disabled]="isSaving()"
             [attr.aria-busy]="isSaving()"
@@ -33,11 +37,11 @@ const validTicker = /^[A-Z][A-Z0-9.-]{0,19}$/;
       } @else if (items().length === 0) {
         <p class="watchlist__state" role="status">ยังไม่มีหุ้นใน Watchlist</p>
       } @else {
-        <ul aria-live="polite">
+        <ul class="watchlist__items" aria-live="polite">
           @for (item of items(); track item.id) {
-            <li>
-              <span><strong class="sp-mono">{{ item.ticker }}</strong><small>{{ item.displayName || item.market || 'ติดตามข่าวล่าสุด' }}</small></span>
-              <button type="button" (click)="removeTicker(item)" [attr.aria-label]="'ลบ ' + item.ticker">×</button>
+            <li class="watchlist__item">
+              <span class="watchlist__item-copy"><strong class="sp-mono">{{ item.ticker }}</strong><small>{{ item.displayName || item.market || 'ติดตามข่าวล่าสุด' }}</small></span>
+              <button class="watchlist__remove" type="button" (click)="removeTicker(item)" [attr.aria-label]="'ลบ ' + item.ticker">×</button>
             </li>
           }
         </ul>
@@ -45,27 +49,29 @@ const validTicker = /^[A-Z][A-Z0-9.-]{0,19}$/;
     </section>
   `,
   styles: `
-    .watchlist { padding: 1.4rem 1rem; }
-    header p { margin: 0 0 .35rem; color: var(--sp-muted); font-size: .63rem; font-weight: 700; letter-spacing: .12em; }
+    .watchlist { display: grid; gap: var(--sp-space-3); padding: var(--sp-space-5) var(--sp-space-4); background: var(--sp-surface-sunken); }
+    form { display: grid; gap: var(--sp-space-1); margin: 0; font-size: .75rem; }
+    header p, label, small { margin: 0; color: var(--sp-muted); }
+    header p { font-size: .625rem; font-weight: 700; letter-spacing: .12em; }
     h2 { margin: 0; font-size: 1rem; }
-    .watchlist__form { margin: 1.6rem 0 1rem; }
-    label { display: block; margin-bottom: .4rem; color: var(--sp-muted); font-size: .72rem; }
-    .watchlist__form div { display: flex; }
-    input { min-width: 0; min-height: 2.75rem; width: 100%; border: 1px solid var(--sp-border); border-radius: .3rem 0 0 .3rem; background: var(--sp-bg); color: var(--sp-text); padding: .55rem .6rem; font: inherit; font-size: .78rem; transition: border-color var(--sp-motion-fast) ease, background-color var(--sp-motion-fast) ease; }
-    button { border: 1px solid var(--sp-border); background: var(--sp-surface); color: var(--sp-text); cursor: pointer; transition: color var(--sp-motion-fast) ease, border-color var(--sp-motion-fast) ease, background-color var(--sp-motion-fast) ease; }
-    .watchlist__form button { min-width: 3.5rem; min-height: 2.75rem; border-left: 0; border-radius: 0 .3rem .3rem 0; font: inherit; font-size: .72rem; font-weight: 700; }
-    .watchlist__form button:not(:disabled):hover { background: var(--sp-positive); color: var(--sp-bg); }
-    button:focus-visible, input:focus-visible { outline: 2px solid var(--sp-focus-ring); outline-offset: 2px; }
-    button:disabled { cursor: wait; opacity: .55; }
-    ul { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; }
-    li { display: flex; align-items: center; justify-content: space-between; padding: .65rem .1rem; border-bottom: 1px solid var(--sp-border); }
+    form div, li { display: flex; align-items: center; }
+    input, button { height: 2.75rem; font: inherit; }
+    input { min-width: 0; width: 100%; border: 1px solid var(--sp-border); border-radius: var(--sp-radius-md) 0 0 var(--sp-radius-md); background: var(--sp-surface-sunken); color: var(--sp-text); padding: var(--sp-space-2) var(--sp-space-3); }
+    button { border: 1px solid var(--sp-border); cursor: pointer; transition: var(--sp-transition-interactive); }
+    form button { min-width: 3.25rem; border-color: var(--sp-accent); border-radius: 0 var(--sp-radius-md) var(--sp-radius-md) 0; background: var(--sp-accent); color: var(--sp-bg); font-weight: 700; }
+    form button:not(:disabled):hover { opacity: .88; }
+    input:focus-visible, button:focus-visible { outline: 2px solid var(--sp-focus-ring); outline-offset: 2px; }
+    input:focus-visible { border-color: var(--sp-accent); }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    ul { display: grid; gap: var(--sp-space-2); margin: 0; padding: 0; list-style: none; }
+    li { justify-content: space-between; gap: var(--sp-space-2); min-width: 0; padding: var(--sp-space-2) var(--sp-space-3); border: 1px solid var(--sp-border); border-radius: var(--sp-radius-md); background: var(--sp-surface-raised); box-shadow: var(--sp-shadow-panel); }
+    li > span { min-width: 0; }
     strong, small { display: block; }
-    strong { font-size: .78rem; }
-    small { margin-top: .2rem; color: var(--sp-muted); font-size: .66rem; }
-    li button { min-width: 2.75rem; min-height: 2.75rem; border-radius: .25rem; color: var(--sp-muted); }
-    li button:not(:disabled):hover { border-color: var(--sp-negative); color: var(--sp-negative); }
-    .watchlist__error { margin: .8rem 0; border-left: 2px solid var(--sp-negative); padding-left: .55rem; color: var(--sp-negative); font-size: .72rem; line-height: 1.4; }
-    .watchlist__state { margin: .8rem 0; color: var(--sp-muted); font-size: .72rem; line-height: 1.4; }
+    small { margin-top: var(--sp-space-1); overflow: hidden; white-space: nowrap; }
+    li button { flex: 0 0 auto; min-width: 2.75rem; border-radius: var(--sp-radius-md); background: transparent; color: var(--sp-muted); font-size: 1.25rem; line-height: 1; }
+    li button:not(:disabled):hover { color: var(--sp-accent); }
+    .watchlist__error { margin: 0; border-left: 2px solid var(--sp-negative); padding-left: var(--sp-space-2); color: var(--sp-negative); }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

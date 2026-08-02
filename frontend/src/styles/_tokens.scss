@@ -1,5 +1,6 @@
 :root {
   --sp-bg: #08111f;
+  --sp-surface-sunken: #0a1424;
   --sp-surface: #0d1929;
   --sp-surface-raised: #122137;
   --sp-border: #253a55;
@@ -7,9 +8,17 @@
   --sp-muted: #a6b6cc;
   --sp-accent: #63a4ff;
   --sp-focus-ring: #91c0ff;
+  --sp-shadow-panel: 0 .75rem 1.5rem rgba(0, 0, 0, .22);
+  --sp-space-1: .25rem;
+  --sp-space-2: .5rem;
+  --sp-space-3: .75rem;
+  --sp-space-4: 1rem;
+  --sp-space-5: 1.25rem;
+  --sp-space-6: 1.5rem;
   --sp-font-mono: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
   --sp-radius-md: .75rem;
   --sp-motion-fast: 180ms;
+  --sp-transition-interactive: color var(--sp-motion-fast) ease, opacity var(--sp-motion-fast) ease;
   --sp-positive: #33d17a;
   --sp-negative: #ff6464;
   --sp-warning: #f5b942;
