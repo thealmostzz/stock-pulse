@@ -17,9 +17,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
+    'watchlist'
     'workspace'
-    'insight'
-    'watchlist';
+    'insight';
   min-width: 0;
 }
 
