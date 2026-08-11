@@ -40,25 +40,26 @@ const newsTimeFormatter = new Intl.DateTimeFormat('th-TH', { hour: '2-digit', mi
     </article>
   `,
   styles: `
-    .news-card { height: 154px; overflow: hidden; padding: 1rem 1.5rem; border-bottom: 1px solid var(--sp-border); outline: none; cursor: pointer; transition: background-color var(--sp-motion-fast), box-shadow var(--sp-motion-fast); }
+    .news-card { position: relative; box-sizing: border-box; height: calc(154px - var(--sp-space-2)); overflow: hidden; margin: var(--sp-space-1) var(--sp-space-3); padding: var(--sp-space-3) var(--sp-space-4); border: 1px solid var(--sp-border); border-radius: var(--sp-radius-md); background: var(--sp-surface-raised); outline: none; cursor: pointer; transition: color var(--sp-motion-fast) ease, transform var(--sp-motion-fast) ease; }
     .news-card:focus-visible { outline: 2px solid var(--sp-focus-ring); outline-offset: -2px; }
-    .news-card--selected { background: color-mix(in srgb, var(--sp-accent) 9%, transparent); box-shadow: inset 3px 0 0 var(--sp-accent); }
-    .news-card--new { animation: new-news 1.2s ease-out; }
-    .news-card__meta, .news-card__footer, .news-card__signals, .news-card__tickers { display: flex; align-items: center; gap: .6rem; }
+    .news-card:hover { transform: translateY(-1px); }
+    .news-card--selected { background: color-mix(in srgb, var(--sp-accent) 9%, var(--sp-surface-raised)); box-shadow: inset 3px 0 0 var(--sp-accent); }
+    .news-card--new::after { position: absolute; inset: 0; border-radius: inherit; background: color-mix(in srgb, var(--sp-positive) 12%, transparent); content: ''; opacity: 0; pointer-events: none; animation: new-news var(--sp-motion-fast) ease-out; }
+    .news-card__meta, .news-card__footer, .news-card__signals, .news-card__tickers { display: flex; align-items: center; gap: var(--sp-space-2); }
     .news-card__meta { color: var(--sp-muted); font-size: .67rem; letter-spacing: .08em; text-transform: uppercase; }
     time { margin-left: auto; letter-spacing: normal; text-transform: none; }
-    .news-card__title { margin: .45rem 0; color: var(--sp-text); font-size: .95rem; font-weight: 700; line-height: 1.4; transition: color var(--sp-motion-fast) ease; }
-    .news-card:hover .news-card__title { color: var(--sp-positive); }
-    .news-card__summary { display: -webkit-box; overflow: hidden; margin: 0 0 .75rem; color: var(--sp-muted); font-size: .78rem; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .news-card__title { margin: var(--sp-space-2) 0; color: var(--sp-text); font-size: .95rem; font-weight: 700; line-height: 1.4; transition: color var(--sp-motion-fast) ease; }
+    .news-card:hover .news-card__title { color: var(--sp-accent); }
+    .news-card__summary { display: -webkit-box; overflow: hidden; margin: 0 0 var(--sp-space-3); color: var(--sp-muted); font-size: .78rem; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
     .news-card__footer { justify-content: space-between; font-size: .68rem; }
-    .news-card__tickers > span, .news-card__signals > span { border: 1px solid var(--sp-border); border-radius: .25rem; padding: .19rem .35rem; }
-    .news-card__tickers > span { color: var(--sp-text); background: var(--sp-surface); }
+    .news-card__tickers > span, .news-card__signals > span { border: 1px solid var(--sp-border); border-radius: var(--sp-space-1); padding: .19rem .35rem; }
+    .news-card__tickers > span { color: var(--sp-text); background: var(--sp-surface-sunken); }
     .news-card__signals { color: var(--sp-muted); }
     .news-card__signals > .positive { color: var(--sp-positive); border-color: color-mix(in srgb, var(--sp-positive) 55%, var(--sp-border)); }
     .news-card__signals > .negative { color: var(--sp-negative); border-color: color-mix(in srgb, var(--sp-negative) 55%, var(--sp-border)); }
     .news-card__signals > .neutral { color: var(--sp-warning); }
-    @keyframes new-news { from { background: color-mix(in srgb, var(--sp-positive) 13%, transparent); } to { background: transparent; } }
-    @media (prefers-reduced-motion: reduce) { .news-card, .news-card__title { transition: none; } .news-card--new { animation: none; } }
+    @keyframes new-news { from { opacity: 1; } to { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .news-card, .news-card__title { transition: none; } .news-card--new::after { animation: none; } }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

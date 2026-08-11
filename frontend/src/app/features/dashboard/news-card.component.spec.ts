@@ -52,7 +52,7 @@ describe('NewsCardComponent', () => {
     expect(summary.classList.contains('sp-mono')).toBeFalse();
   });
 
-  it('exposes the selected article with aria-pressed', () => {
+  it('marks the selected article visually and exposes it with aria-pressed', () => {
     const fixture = TestBed.createComponent(NewsCardComponent);
     fixture.componentRef.setInput('item', createNews(10));
     fixture.componentRef.setInput('isSelected', true);
@@ -61,6 +61,7 @@ describe('NewsCardComponent', () => {
     const card = fixture.nativeElement.querySelector('.news-card') as HTMLElement;
 
     expect(card.getAttribute('aria-pressed')).toBe('true');
+    expect(card.classList.contains('news-card--selected')).toBeTrue();
   });
 });
 

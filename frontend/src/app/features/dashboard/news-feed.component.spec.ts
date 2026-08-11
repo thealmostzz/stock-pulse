@@ -7,6 +7,15 @@ import { NewsFeedComponent } from './news-feed.component';
 import { NewsFilterComponent } from './news-filter.component';
 
 describe('NewsFeedComponent', () => {
+  it('shows the command status strip with the active item count', () => {
+    const fixture = createFixture(createItems(2));
+    fixture.componentRef.setInput('totalCount', 7);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.news-feed__status-strip')?.textContent)
+      .toContain('2 / 7');
+  });
+
   it('shows offline when no realtime connection is available', () => {
     const fixture = createFixture();
 
@@ -69,8 +78,8 @@ describe('NewsFeedComponent', () => {
 
     const count = fixture.nativeElement.querySelector('.news-feed__count') as HTMLElement;
 
-    expect(count.textContent).toContain('แสดง 2 จาก 2 ข่าว');
-    expect(count.textContent).not.toContain('แสดง 2 จาก 1 ข่าว');
+    expect(count.textContent).toContain('แสดง 2 / 2 ข่าว');
+    expect(count.textContent).not.toContain('แสดง 2 / 1 ข่าว');
   });
 
   it('keeps the watchlist empty-state message when no filters are active', () => {

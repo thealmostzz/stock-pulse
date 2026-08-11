@@ -82,14 +82,17 @@ import { NewsQuery } from '../../core/models/news-query';
     </section>
   `,
   styles: `
-    .news-filter { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
-    .news-filter__field { display: grid; gap: .35rem; }
+    .news-filter { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-space-2); }
+    .news-filter__field { display: grid; gap: var(--sp-space-1); }
     .news-filter__field label { color: var(--sp-muted); font-size: .72rem; }
-    .news-filter__field input, .news-filter__field select, .news-filter__clear { min-height: 2.25rem; border: 1px solid var(--sp-border); border-radius: .3rem; background: var(--sp-surface); color: var(--sp-text); padding: .45rem .6rem; font: inherit; font-size: .78rem; }
-    .news-filter__field--checkbox { display: flex; align-items: center; min-height: 2.25rem; }
-    .news-filter__field--checkbox input { min-height: auto; }
-    .news-filter__clear { cursor: pointer; }
-    input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--sp-positive); outline-offset: 2px; }
+    .news-filter__field input, .news-filter__field select, .news-filter__clear { min-height: 44px; border: 1px solid var(--sp-border); border-radius: var(--sp-radius-md); background: var(--sp-surface-sunken); color: var(--sp-text); padding: var(--sp-space-2) var(--sp-space-3); font: inherit; font-size: .78rem; }
+    .news-filter__field--checkbox { display: flex; align-items: center; gap: var(--sp-space-2); min-height: 44px; }
+    .news-filter__field--checkbox input { width: 1rem; min-height: 1rem; margin: 0; accent-color: var(--sp-accent); }
+    .news-filter__field--checkbox label { display: inline-flex; align-items: center; min-height: 44px; }
+    .news-filter__clear { border-color: var(--sp-accent); color: var(--sp-accent); cursor: pointer; transition: color var(--sp-motion-fast) ease; }
+    .news-filter__clear:hover { color: var(--sp-focus-ring); }
+    input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--sp-focus-ring); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .news-filter__clear { transition: none; } }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
