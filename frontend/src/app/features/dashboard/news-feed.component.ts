@@ -81,24 +81,23 @@ import { NewsFilterComponent } from './news-filter.component';
   `,
   styles: `
     .news-feed { height: 100dvh; display: flex; flex-direction: column; }
-    .news-feed__header { display: grid; gap: var(--sp-space-3); padding: var(--sp-space-5) var(--sp-space-4) var(--sp-space-4); border-bottom: 1px solid var(--sp-border); background: var(--sp-surface-sunken); }
-    .news-feed__heading { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-space-4); }
-    .news-feed__eyebrow { margin: 0 0 var(--sp-space-1); color: var(--sp-muted); font-size: .65rem; font-weight: 700; letter-spacing: .13em; }
-    h1 { margin: 0; color: var(--sp-text); font-size: 1.1rem; letter-spacing: -.03em; }
-    .news-feed__filter-row { padding: var(--sp-space-3); border: 1px solid var(--sp-border); border-radius: var(--sp-radius-md); background: var(--sp-surface); }
-    .news-feed__status-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-space-2); min-height: 2.75rem; padding: 0 var(--sp-space-3); border: 1px solid var(--sp-border); border-radius: var(--sp-radius-md); background: var(--sp-surface-raised); }
+    .news-feed__header { display: grid; gap: .75rem; padding: 1.25rem 1rem 1rem; border-bottom: 1px solid var(--sp-border); background: var(--sp-surface-sunken); }
+    .news-feed__eyebrow { margin: 0 0 .25rem; color: var(--sp-muted); font-size: .65rem; font-weight: 700; letter-spacing: .13em; }
+    h1 { margin: 0; font-size: 1.1rem; letter-spacing: -.03em; }
+    .news-feed__filter-row { padding: .75rem; border: 1px solid var(--sp-border); border-radius: 12px; background: var(--sp-surface); }
+    .news-feed__status-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; padding: 0 .75rem; border: 1px solid var(--sp-border); border-radius: 12px; background: var(--sp-surface-raised); }
     .news-feed__status, .news-feed__filter-count { color: var(--sp-muted); font-size: .68rem; font-weight: 700; letter-spacing: .1em; }
     .news-feed__status--connected { color: var(--sp-positive); }
     .news-feed__status--connecting, .news-feed__status--reconnecting { color: var(--sp-warning); }
-    .news-feed__status::before { content: ''; display: inline-block; width: .45rem; height: .45rem; margin-right: var(--sp-space-2); border-radius: 50%; background: currentColor; }
+    .news-feed__status::before { content: ''; display: inline-block; width: .45rem; height: .45rem; margin-right: 8px; border-radius: 50%; background: currentColor; }
     .news-feed__count { margin: 0 0 0 auto; color: var(--sp-text); font-size: .72rem; }
-    .news-feed__error { margin: 0; padding: var(--sp-space-2) var(--sp-space-4); border-bottom: 1px solid var(--sp-border); color: var(--sp-negative); font-size: .75rem; }
+    .news-feed__error { margin: 0; padding: .5rem 1rem; border-bottom: 1px solid var(--sp-border); color: var(--sp-negative); font-size: .75rem; }
     .news-feed__content { min-height: 0; flex: 1; display: grid; }
     .news-feed__viewport { height: 100%; min-height: 0; }
-    .news-feed__skeletons { overflow: hidden; padding: var(--sp-space-4); }
-    .news-feed__skeleton { height: 146px; margin-bottom: var(--sp-space-2); border: 1px solid var(--sp-border); border-radius: var(--sp-radius-md); background: var(--sp-surface-raised); }
+    .news-feed__skeletons { overflow: hidden; padding: 1rem; }
+    .news-feed__skeleton { height: 146px; margin-bottom: 8px; border: 1px solid var(--sp-border); border-radius: 12px; background: var(--sp-surface-raised); }
     .news-feed__empty { align-self: center; margin: 0; padding: 2rem; color: var(--sp-muted); text-align: center; }
-    .news-feed__loading-more { margin: 0; padding: var(--sp-space-2) var(--sp-space-4); border-top: 1px solid var(--sp-border); color: var(--sp-muted); font-size: .72rem; text-align: center; }
+    .news-feed__loading-more { margin: 0; padding: .5rem 1rem; border-top: 1px solid var(--sp-border); color: var(--sp-muted); font-size: .72rem; text-align: center; }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -86,9 +86,12 @@ import { NewsQuery } from '../../core/models/news-query';
     .news-filter__field { display: grid; gap: var(--sp-space-1); }
     .news-filter__field label { color: var(--sp-muted); font-size: .72rem; }
     .news-filter__field input, .news-filter__field select, .news-filter__clear { min-height: 44px; border: 1px solid var(--sp-border); border-radius: var(--sp-radius-md); background: var(--sp-surface-sunken); color: var(--sp-text); padding: var(--sp-space-2) var(--sp-space-3); font: inherit; font-size: .78rem; }
-    .news-filter__field--checkbox { display: flex; align-items: center; gap: var(--sp-space-2); min-height: 44px; }
-    .news-filter__field--checkbox input { width: 1rem; min-height: 1rem; margin: 0; accent-color: var(--sp-accent); }
-    .news-filter__field--checkbox label { display: inline-flex; align-items: center; min-height: 44px; }
+    .news-filter__field--checkbox { position: relative; min-height: 44px; }
+    .news-filter__field--checkbox input { position: absolute; width: 44px; height: 44px; margin: 0; opacity: 0; cursor: pointer; }
+    .news-filter__field--checkbox label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding-left: 32px; cursor: pointer; }
+    .news-filter__field--checkbox label::before { position: absolute; left: 14px; width: 14px; height: 14px; border: 1px solid var(--sp-border); border-radius: 3px; background: var(--sp-surface-sunken); content: ''; }
+    .news-filter__field--checkbox input:checked + label::before { border-color: var(--sp-accent); background: var(--sp-accent); box-shadow: inset 0 0 0 4px var(--sp-surface-sunken); }
+    .news-filter__field--checkbox input:focus-visible + label { outline: 2px solid var(--sp-focus-ring); outline-offset: 2px; }
     .news-filter__clear { border-color: var(--sp-accent); color: var(--sp-accent); cursor: pointer; transition: color var(--sp-motion-fast) ease; }
     .news-filter__clear:hover { color: var(--sp-focus-ring); }
     input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--sp-focus-ring); outline-offset: 2px; }
