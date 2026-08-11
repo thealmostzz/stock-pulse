@@ -25,6 +25,17 @@ describe('NewsInspectorComponent', () => {
     expect(externalLink.rel).toContain('noreferrer');
   });
 
+  it('labels the selected article analysis region', () => {
+    const fixture = TestBed.createComponent(NewsInspectorComponent);
+    fixture.componentRef.setInput('news', createNews(1));
+    fixture.detectChanges();
+
+    const panel = fixture.nativeElement.querySelector('[aria-label="Selected news insight"]') as HTMLElement;
+
+    expect(panel).not.toBeNull();
+    expect(panel.textContent).toContain('Impact');
+  });
+
   it('uses semantic mono typography for time, ticker, and impact score but not prose', () => {
     const fixture = TestBed.createComponent(NewsInspectorComponent);
     fixture.componentRef.setInput('news', createNews());
@@ -44,9 +55,9 @@ describe('NewsInspectorComponent', () => {
   });
 });
 
-function createNews(): NewsItem {
+function createNews(id = 99): NewsItem {
   return {
-    id: 99,
+    id,
     title: 'Market update',
     summary: 'A concise market update.',
     sourceCode: 'TEST',

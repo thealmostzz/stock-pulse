@@ -18,13 +18,12 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'workspace'
-    'watchlist'
-    'insight';
+    'insight'
+    'watchlist';
   min-width: 0;
 }
 
-.dashboard__watchlist,
-.dashboard__detail {
+.dashboard__watchlist {
   background: var(--sp-surface-raised);
 }
 
@@ -75,11 +74,16 @@
   }
 }
 
-@media (max-width: 767px) {
-  .dashboard__watchlist {
-    border-right: 0;
-    border-bottom: 1px solid var(--sp-border);
+@media (min-width: 1200px) and (min-height: 700px) {
+  .dashboard__detail {
+    position: sticky;
+    top: var(--sp-space-4);
+    align-self: start;
   }
+}
+
+@media (max-width: 767px) {
+  .dashboard__watchlist { border-bottom: 1px solid var(--sp-border); }
 
   .dashboard__watchlist > summary {
     display: flex;
