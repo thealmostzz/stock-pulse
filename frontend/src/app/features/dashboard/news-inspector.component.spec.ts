@@ -53,6 +53,24 @@ describe('NewsInspectorComponent', () => {
     expect(title.classList.contains('sp-mono')).toBeFalse();
     expect(summary.classList.contains('sp-mono')).toBeFalse();
   });
+
+  it('does not animate the article action background color', () => {
+    const fixture = TestBed.createComponent(NewsInspectorComponent);
+    fixture.componentRef.setInput('news', createNews());
+    fixture.detectChanges();
+
+    const articleActionRule = Array.from(document.styleSheets)
+      .flatMap((styleSheet) => Array.from(styleSheet.cssRules))
+      .find((rule): rule is CSSStyleRule =>
+        rule instanceof CSSStyleRule
+        && rule.selectorText.includes('.news-inspector__article-action')
+        && !rule.selectorText.includes(':'),
+      );
+
+    expect(articleActionRule).toBeDefined();
+    expect(articleActionRule?.style.transition).toContain('color');
+    expect(articleActionRule?.style.transition).not.toContain('background-color');
+  });
 });
 
 function createNews(id = 99): NewsItem {

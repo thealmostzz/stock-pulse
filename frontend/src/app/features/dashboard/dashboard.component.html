@@ -9,13 +9,6 @@
   />
 
   <div class="dashboard__body">
-    <details #watchlistDisclosure class="dashboard__watchlist" open>
-      <summary>Watchlist</summary>
-      <div class="dashboard__sidebar" aria-label="Watchlist">
-        <sp-watchlist-panel #watchlistPanel (activeTickersChanged)="setActiveWatchlistTickers($event)" />
-      </div>
-    </details>
-
     <section id="market-workspace" class="dashboard__feed" aria-label="Realtime news feed" tabindex="-1">
       <sp-news-feed
         [items]="items()"
@@ -35,5 +28,12 @@
     </section>
 
     <sp-news-inspector class="dashboard__detail" [news]="selectedNews()" />
+
+    <details #watchlistDisclosure class="dashboard__watchlist" open>
+      <summary>Watchlist</summary>
+      <div class="dashboard__sidebar" aria-label="Watchlist">
+        <sp-watchlist-panel #watchlistPanel (activeTickersChanged)="setActiveWatchlistTickers($event)" />
+      </div>
+    </details>
   </div>
 </main>

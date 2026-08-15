@@ -63,6 +63,25 @@ describe('NewsCardComponent', () => {
     expect(card.getAttribute('aria-pressed')).toBe('true');
     expect(card.classList.contains('news-card--selected')).toBeTrue();
   });
+
+  it('matches the fixed virtual row height with non-collapsing card spacing', () => {
+    const fixture = TestBed.createComponent(NewsCardComponent);
+    fixture.componentRef.setInput('item', createNews(11));
+    fixture.detectChanges();
+
+    const host = fixture.nativeElement as HTMLElement;
+    const card = host.querySelector('.news-card') as HTMLElement;
+    const hostHeight = host.getBoundingClientRect().height;
+    const cardHeight = card.getBoundingClientRect().height;
+    const cardStyle = getComputedStyle(card);
+
+    expect(getComputedStyle(host).display).toBe('block');
+    expect(hostHeight).toBe(154);
+    expect(cardHeight).toBe(146);
+    expect(hostHeight - cardHeight).toBe(8);
+    expect(cardStyle.marginTop).toBe('0px');
+    expect(cardStyle.marginBottom).toBe('0px');
+  });
 });
 
 function createNews(id: number): NewsItem {

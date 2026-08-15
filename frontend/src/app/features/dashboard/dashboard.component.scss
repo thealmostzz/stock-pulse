@@ -9,26 +9,20 @@
   background: var(--sp-bg);
 }
 
-.dashboard__top-bar {
-  grid-column: 1 / -1;
-}
-
 .dashboard__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    'watchlist'
     'workspace'
-    'insight';
+    'insight'
+    'watchlist';
   min-width: 0;
-}
-
-.dashboard__watchlist {
-  background: var(--sp-surface-raised);
+  min-height: 0;
 }
 
 .dashboard__watchlist {
   grid-area: watchlist;
+  background: var(--sp-surface-raised);
 }
 
 .dashboard__watchlist > summary {
@@ -37,12 +31,15 @@
 
 .dashboard__feed {
   grid-area: workspace;
+  height: min(80dvh, 56rem);
   min-width: 0;
+  min-height: 0;
 }
 
 .dashboard__detail {
   grid-area: insight;
   padding: 2rem 1.5rem;
+  border-top: 1px solid var(--sp-border);
 }
 
 @media (min-width: 768px) {
@@ -57,15 +54,25 @@
     border-right: 1px solid var(--sp-border);
   }
 
-  .dashboard__detail {
-    border-top: 1px solid var(--sp-border);
-  }
 }
 
 @media (min-width: 1200px) {
+  :host {
+    height: 100dvh;
+  }
+
+  .dashboard {
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+  }
+
   .dashboard__body {
     grid-template-columns: 280px minmax(0, 1fr) 320px;
     grid-template-areas: 'watchlist workspace insight';
+  }
+
+  .dashboard__feed {
+    height: auto;
   }
 
   .dashboard__detail {
@@ -108,10 +115,6 @@
     color: var(--sp-accent);
   }
 
-  .dashboard__watchlist > summary::-webkit-details-marker {
-    display: none;
-  }
-
   .dashboard__watchlist > summary::after {
     content: '+';
     color: var(--sp-accent);
@@ -122,9 +125,6 @@
     content: '−';
   }
 
-  .dashboard__detail {
-    border-top: 1px solid var(--sp-border);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

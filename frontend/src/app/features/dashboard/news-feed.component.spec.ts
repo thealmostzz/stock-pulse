@@ -34,6 +34,17 @@ describe('NewsFeedComponent', () => {
     expect(statusStrip.textContent).toContain('ตัวกรอง 0');
   });
 
+  it('takes its height from the dashboard shell instead of the viewport', () => {
+    const fixture = createFixture(createItems(1));
+    const host = fixture.nativeElement as HTMLElement;
+    host.style.height = '321px';
+    fixture.detectChanges();
+
+    const feed = host.querySelector('.news-feed') as HTMLElement;
+
+    expect(feed.getBoundingClientRect().height).toBe(321);
+  });
+
   it('emits loadMore when virtual scrolling reaches five rows from the end', () => {
     const fixture = createFixture(createItems(10));
     let loadMoreCount = 0;

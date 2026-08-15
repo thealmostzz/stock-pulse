@@ -40,7 +40,8 @@ const newsTimeFormatter = new Intl.DateTimeFormat('th-TH', { hour: '2-digit', mi
     </article>
   `,
   styles: `
-    .news-card { box-sizing: border-box; height: 146px; overflow: hidden; margin: 4px 12px; padding: 12px 1rem; border: 1px solid var(--sp-border); border-radius: 12px; background: var(--sp-surface-raised); outline: none; cursor: pointer; }
+    :host { display: block; height: 154px; padding: 4px 12px; }
+    .news-card { height: 146px; overflow: hidden; padding: 12px 1rem; border: 1px solid var(--sp-border); border-radius: 12px; background: var(--sp-surface-raised); cursor: pointer; }
     .news-card:focus-visible { outline: 2px solid var(--sp-focus-ring); outline-offset: -2px; }
     .news-card--selected { background: color-mix(in srgb, var(--sp-accent) 9%, var(--sp-surface-raised)); box-shadow: inset 3px 0 0 var(--sp-accent); }
     .news-card--new { animation: new-news var(--sp-motion-fast) ease-out; }

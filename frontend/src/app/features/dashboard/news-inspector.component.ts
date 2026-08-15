@@ -63,7 +63,7 @@ const newsDateTimeFormatter = new Intl.DateTimeFormat('th-TH', { dateStyle: 'med
     .news-inspector__signals div { border: 1px solid var(--sp-border); border-radius: .35rem; padding: .55rem; }
     dt { color: var(--sp-muted); font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; }
     dd { margin: .3rem 0 0; font-size: .8rem; font-weight: 700; }
-    .news-inspector__article-action { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 2.75rem; margin-top: 1.25rem; border: 1px solid var(--sp-positive); border-radius: .35rem; color: var(--sp-positive); font-size: .81rem; font-weight: 700; text-decoration: none; transition: color var(--sp-motion-fast) ease, background-color var(--sp-motion-fast) ease; }
+    .news-inspector__article-action { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 2.75rem; margin-top: 1.25rem; border: 1px solid var(--sp-positive); border-radius: .35rem; color: var(--sp-positive); font-size: .81rem; font-weight: 700; text-decoration: none; transition: color var(--sp-motion-fast) ease; }
     .news-inspector__article-action:hover { background: color-mix(in srgb, var(--sp-positive) 12%, transparent); color: var(--sp-text); }
     .news-inspector__article-action:focus-visible { outline: 2px solid var(--sp-focus-ring); outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { .news-inspector__article-action { transition: none; } }
