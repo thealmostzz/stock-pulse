@@ -42,6 +42,13 @@ describe('NewsFilterComponent', () => {
     }
   });
 
+  it('provides a 44px pointer target for the watchlist checkbox', () => {
+    const checkbox = fixture.nativeElement.querySelector('#news-watchlist-only') as HTMLInputElement;
+
+    expect(getComputedStyle(checkbox).width).toBe('44px');
+    expect(getComputedStyle(checkbox).height).toBe('44px');
+  });
+
   it('emits a clear request from a non-submit button', () => {
     let clearCount = 0;
     fixture.componentInstance.clearRequested.subscribe(() => clearCount += 1);

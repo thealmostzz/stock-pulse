@@ -98,6 +98,29 @@ describe('WatchlistPanelComponent', () => {
     expect(button.getAttribute('aria-label')).toContain('กำลังเพิ่มหุ้น');
   });
 
+  it('focuses the ticker input when requested by the dashboard', () => {
+    const fixture = TestBed.createComponent(WatchlistPanelComponent);
+    fixture.detectChanges();
+
+    fixture.componentInstance.focusTickerInput();
+
+    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#watchlist-ticker'));
+  });
+
+  it('shows the active watchlist count in the rail heading', () => {
+    const fixture = TestBed.createComponent(WatchlistPanelComponent);
+    fixture.detectChanges();
+    fixture.componentInstance.items.set([
+      createWatchlistItem(1, 'AAPL'),
+      createWatchlistItem(2, 'MSFT'),
+    ]);
+    fixture.detectChanges();
+
+    const count = fixture.nativeElement.querySelector('.watchlist__count .sp-mono') as HTMLElement;
+
+    expect(count.textContent?.trim()).toBe('2');
+  });
+
   it('uses semantic mono typography for ticker values but not descriptions', () => {
     const fixture = TestBed.createComponent(WatchlistPanelComponent);
     fixture.detectChanges();

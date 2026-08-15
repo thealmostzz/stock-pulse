@@ -5,79 +5,92 @@
 
 .dashboard {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr) 320px;
   min-height: 100dvh;
   background: var(--sp-bg);
 }
 
-.dashboard__watchlist,
-.dashboard__detail {
-  background: var(--sp-surface-raised);
+.dashboard__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'workspace'
+    'insight'
+    'watchlist';
+  min-width: 0;
+  min-height: 0;
 }
 
 .dashboard__watchlist {
-  border-right: 1px solid var(--sp-border);
+  grid-area: watchlist;
+  background: var(--sp-surface-raised);
 }
 
 .dashboard__watchlist > summary {
   display: none;
 }
 
-.dashboard__watchlist-content {
-  min-width: 0;
-}
-
 .dashboard__feed {
+  grid-area: workspace;
+  height: min(80dvh, 56rem);
   min-width: 0;
+  min-height: 0;
 }
 
 .dashboard__detail {
+  grid-area: insight;
   padding: 2rem 1.5rem;
-  border-left: 1px solid var(--sp-border);
+  border-top: 1px solid var(--sp-border);
 }
 
-.dashboard__detail h2 {
-  margin: .55rem 0 .75rem;
-  font-size: 1rem;
-  line-height: 1.45;
-}
-
-.dashboard__detail p:not(.dashboard__eyebrow) {
-  margin: 0;
-  color: var(--sp-muted);
-  font-size: .81rem;
-  line-height: 1.65;
-}
-
-.dashboard__eyebrow {
-  margin: 0;
-  color: var(--sp-positive);
-  font-size: .65rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-}
-
-@media (max-width: 1099px) {
-  .dashboard {
+@media (min-width: 768px) {
+  .dashboard__body {
     grid-template-columns: 280px minmax(0, 1fr);
-  }
-
-  .dashboard__detail {
-    grid-column: 2;
-    border-left: 0;
-    border-top: 1px solid var(--sp-border);
-  }
-}
-
-@media (max-width: 719px) {
-  .dashboard {
-    display: block;
+    grid-template-areas:
+      'watchlist workspace'
+      'watchlist insight';
   }
 
   .dashboard__watchlist {
-    border-right: 0;
-    border-bottom: 1px solid var(--sp-border);
+    border-right: 1px solid var(--sp-border);
   }
+
+}
+
+@media (min-width: 1200px) {
+  :host {
+    height: 100dvh;
+  }
+
+  .dashboard {
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+  }
+
+  .dashboard__body {
+    grid-template-columns: 280px minmax(0, 1fr) 320px;
+    grid-template-areas: 'watchlist workspace insight';
+  }
+
+  .dashboard__feed {
+    height: auto;
+  }
+
+  .dashboard__detail {
+    border-top: 0;
+    border-left: 1px solid var(--sp-border);
+  }
+}
+
+@media (min-width: 1200px) and (min-height: 700px) {
+  .dashboard__detail {
+    position: sticky;
+    top: var(--sp-space-4);
+    align-self: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .dashboard__watchlist { border-bottom: 1px solid var(--sp-border); }
 
   .dashboard__watchlist > summary {
     display: flex;
@@ -102,10 +115,6 @@
     color: var(--sp-accent);
   }
 
-  .dashboard__watchlist > summary::-webkit-details-marker {
-    display: none;
-  }
-
   .dashboard__watchlist > summary::after {
     content: '+';
     color: var(--sp-accent);
@@ -116,9 +125,6 @@
     content: '−';
   }
 
-  .dashboard__detail {
-    border-top: 1px solid var(--sp-border);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

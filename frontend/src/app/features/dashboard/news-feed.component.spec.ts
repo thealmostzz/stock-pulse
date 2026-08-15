@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { HubConnectionState } from '@microsoft/signalr';
 
 import { NewsItem } from '../../core/models/news-item';
 import { NewsQuery } from '../../core/models/news-query';
@@ -7,13 +8,41 @@ import { NewsFeedComponent } from './news-feed.component';
 import { NewsFilterComponent } from './news-filter.component';
 
 describe('NewsFeedComponent', () => {
+  it('shows the command status strip with the active item count', () => {
+    const fixture = createFixture(createItems(2));
+    fixture.componentRef.setInput('totalCount', 7);
+    fixture.componentRef.setInput('connectionState', HubConnectionState.Connected);
+    fixture.componentRef.setInput('query', createQuery({ ticker: 'AAPL', tag: 'earnings', watchlistOnly: true }));
+    fixture.detectChanges();
+
+    const statusStrip = fixture.nativeElement.querySelector('.news-feed__status-strip') as HTMLElement;
+
+    expect(statusStrip.textContent).toContain('LIVE');
+    expect(statusStrip.textContent).toContain('ตัวกรอง 3');
+    expect(statusStrip.textContent).toContain('2 / 7');
+  });
+
   it('shows offline when no realtime connection is available', () => {
     const fixture = createFixture();
 
     const status = fixture.nativeElement.querySelector('.news-feed__status') as HTMLElement;
+    const statusStrip = fixture.nativeElement.querySelector('.news-feed__status-strip') as HTMLElement;
 
     expect(status.textContent?.trim()).toBe('OFFLINE');
     expect(status.getAttribute('aria-label')).toBe('Realtime feed offline');
+    expect(statusStrip.textContent).toContain('OFFLINE');
+    expect(statusStrip.textContent).toContain('ตัวกรอง 0');
+  });
+
+  it('takes its height from the dashboard shell instead of the viewport', () => {
+    const fixture = createFixture(createItems(1));
+    const host = fixture.nativeElement as HTMLElement;
+    host.style.height = '321px';
+    fixture.detectChanges();
+
+    const feed = host.querySelector('.news-feed') as HTMLElement;
+
+    expect(feed.getBoundingClientRect().height).toBe(321);
   });
 
   it('emits loadMore when virtual scrolling reaches five rows from the end', () => {
@@ -69,8 +98,8 @@ describe('NewsFeedComponent', () => {
 
     const count = fixture.nativeElement.querySelector('.news-feed__count') as HTMLElement;
 
-    expect(count.textContent).toContain('แสดง 2 จาก 2 ข่าว');
-    expect(count.textContent).not.toContain('แสดง 2 จาก 1 ข่าว');
+    expect(count.textContent).toContain('แสดง 2 / 2 ข่าว');
+    expect(count.textContent).not.toContain('แสดง 2 / 1 ข่าว');
   });
 
   it('keeps the watchlist empty-state message when no filters are active', () => {

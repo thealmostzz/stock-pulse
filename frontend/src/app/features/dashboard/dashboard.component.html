@@ -1,28 +1,39 @@
+<a class="sp-skip-link" href="#market-workspace">ข้ามไปยังพื้นที่ทำงาน</a>
+
 <main class="dashboard" aria-label="Stock Pulse operating dashboard">
-  <details class="dashboard__watchlist" open>
-    <summary>Watchlist</summary>
-    <div class="dashboard__sidebar" aria-label="Watchlist">
-      <sp-watchlist-panel (activeTickersChanged)="setActiveWatchlistTickers($event)" />
-    </div>
-  </details>
+  <sp-dashboard-top-bar
+    class="dashboard__top-bar"
+    [connectionState]="connectionState()"
+    [watchlistCount]="activeWatchlistTickers().length"
+    (watchlistRequested)="openWatchlist()"
+  />
 
-  <section class="dashboard__feed" aria-label="Realtime news feed">
-    <sp-news-feed
-      [items]="items()"
-      [query]="query()"
-      [isLoading]="isLoading()"
-      [connectionState]="connectionState()"
-      [totalCount]="totalCount()"
-      [hasMore]="hasMore()"
-      [isLoadingMore]="isLoadingMore()"
-      [errorMessage]="errorMessage()"
-      [selectedNewsId]="selectedNews()?.id ?? null"
-      (queryChanged)="updateQuery($event)"
-      (clearRequested)="clearQuery()"
-      (loadMore)="loadNextPage()"
-      (newsSelected)="selectNews($event)"
-    />
-  </section>
+  <div class="dashboard__body">
+    <section id="market-workspace" class="dashboard__feed" aria-label="Realtime news feed" tabindex="-1">
+      <sp-news-feed
+        [items]="items()"
+        [query]="query()"
+        [isLoading]="isLoading()"
+        [connectionState]="connectionState()"
+        [totalCount]="totalCount()"
+        [hasMore]="hasMore()"
+        [isLoadingMore]="isLoadingMore()"
+        [errorMessage]="errorMessage()"
+        [selectedNewsId]="selectedNews()?.id ?? null"
+        (queryChanged)="updateQuery($event)"
+        (clearRequested)="clearQuery()"
+        (loadMore)="loadNextPage()"
+        (newsSelected)="selectNews($event)"
+      />
+    </section>
 
-  <sp-news-inspector class="dashboard__detail" [news]="selectedNews()" />
+    <sp-news-inspector class="dashboard__detail" [news]="selectedNews()" />
+
+    <details #watchlistDisclosure class="dashboard__watchlist" open>
+      <summary>Watchlist</summary>
+      <div class="dashboard__sidebar" aria-label="Watchlist">
+        <sp-watchlist-panel #watchlistPanel (activeTickersChanged)="setActiveWatchlistTickers($event)" />
+      </div>
+    </details>
+  </div>
 </main>

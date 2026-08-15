@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, Inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, Inject, OnInit, signal, ViewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { HubConnectionState } from '@microsoft/signalr';
@@ -11,6 +11,7 @@ import { NewsHubService } from '../../core/services/news-hub.service';
 import { NewsFeedComponent } from './news-feed.component';
 import { NewsInspectorComponent } from './news-inspector.component';
 import { WatchlistPanelComponent } from '../watchlist/watchlist-panel.component';
+import { DashboardTopBarComponent } from './dashboard-top-bar.component';
 
 const maxNewsItems = 300;
 const maxPageOffset = 2_147_483_647;
@@ -30,12 +31,15 @@ const defaultNewsQuery: NewsQuery = {
 @Component({
   selector: 'sp-dashboard',
   standalone: true,
-  imports: [NewsFeedComponent, NewsInspectorComponent, WatchlistPanelComponent],
+  imports: [DashboardTopBarComponent, NewsFeedComponent, NewsInspectorComponent, WatchlistPanelComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardComponent implements OnInit {
+  @ViewChild('watchlistDisclosure') private readonly watchlistDisclosure?: ElementRef<HTMLDetailsElement>;
+  @ViewChild('watchlistPanel') private readonly watchlistPanel?: WatchlistPanelComponent;
+
   private readonly receivedEventIds = new Set<string>();
   private readonly receivedEventIdOrder: string[] = [];
   private latestRequestId = 0;
@@ -152,6 +156,16 @@ export class DashboardComponent implements OnInit {
 
   selectNews(news: NewsItem): void {
     this.selectedNews.set(news);
+  }
+
+  openWatchlist(): void {
+    const disclosure = this.watchlistDisclosure?.nativeElement;
+    if (!disclosure) {
+      return;
+    }
+
+    disclosure.open = true;
+    this.watchlistPanel?.focusTickerInput();
   }
 
   trackByNewsId(_: number, item: NewsItem): number {

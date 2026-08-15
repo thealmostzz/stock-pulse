@@ -1,13 +1,66 @@
 import { DestroyRef } from '@angular/core';
-import { fakeAsync, tick } from '@angular/core/testing';
-import { convertToParamMap } from '@angular/router';
-import { Observable, Subject } from 'rxjs';
+import { fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
+import { HubConnectionState } from '@microsoft/signalr';
+import { EMPTY, Observable, of, Subject } from 'rxjs';
 
 import { NewsCreatedEvent, NewsItem } from '../../core/models/news-item';
 import { NewsQuery, PagedNewsResponse } from '../../core/models/news-query';
+import { NewsApiService } from '../../core/services/news-api.service';
+import { NewsHubService } from '../../core/services/news-hub.service';
+import { WatchlistApiService } from '../../core/services/watchlist-api.service';
 import { DashboardComponent } from './dashboard.component';
 
 describe('DashboardComponent', () => {
+  it('opens the watchlist disclosure and focuses its ticker input', () => {
+    const component = new DashboardComponent();
+    const disclosure = document.createElement('details');
+    const focusTickerInput = jasmine.createSpy('focusTickerInput');
+
+    Object.assign(component, {
+      watchlistDisclosure: { nativeElement: disclosure },
+      watchlistPanel: { focusTickerInput },
+    });
+
+    component.openWatchlist();
+
+    expect(disclosure.open).toBeTrue();
+    expect(focusTickerInput).toHaveBeenCalled();
+  });
+
+  it('keeps the workspace before the insight and Watchlist in document reading order', () => {
+    TestBed.configureTestingModule({
+      imports: [DashboardComponent],
+      providers: [
+        { provide: NewsApiService, useValue: { query: () => of(createResponse([])) } },
+        {
+          provide: NewsHubService,
+          useValue: {
+            newsCreated$: EMPTY,
+            connect: () => Promise.resolve(),
+            connectionState: () => HubConnectionState.Disconnected,
+          },
+        },
+        {
+          provide: WatchlistApiService,
+          useValue: { getAll: () => of([]), add: () => EMPTY, remove: () => EMPTY },
+        },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { queryParamMap: convertToParamMap({}) } },
+        },
+        { provide: Router, useValue: { navigate: () => Promise.resolve(true) } },
+      ],
+    });
+    const fixture = TestBed.createComponent(DashboardComponent);
+    fixture.detectChanges();
+
+    const body = fixture.nativeElement.querySelector('.dashboard__body') as HTMLElement;
+    const readingOrder = Array.from(body.children, (child) => child.className);
+
+    expect(readingOrder).toEqual(['dashboard__feed', 'dashboard__detail', 'dashboard__watchlist']);
+  });
+
   it('loads the initial feed with the exact default paged query', async () => {
     const requests: NewsQuery[] = [];
     const component = createComponent((query) => {
